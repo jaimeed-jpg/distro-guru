@@ -96,5 +96,7 @@ La URL de Ollama es configurable (por defecto `http://localhost:11434`).
 
 ## 📄 Licencia
 
-Este proyecto no tiene licencia definida. ¿Quieres que sea de uso libre?
-Añade un archivo `LICENSE` (por ejemplo, [MIT](https://choosealicense.com/licenses/mit/)).
+Este proyecto está bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE)
+para más detalles.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
