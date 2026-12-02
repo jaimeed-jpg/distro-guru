@@ -1,5 +1,5 @@
 /* ==========================================================================
-DistroGuru - Hoja de estilos principal (styles.css)
+DistroGuru - Main stylesheet (styles.css)
 ========================================================================== */
 
 :root {
@@ -109,7 +109,7 @@ align-items: center;
 gap: 0.75rem;
 }
 
-/* Conexión Estado */
+/* Connection status */
 .conn {
 display: flex;
 align-items: center;
@@ -138,7 +138,7 @@ background-color: var(--warning);
 100% { opacity: 0.3; }
 }
 
-/* Botones Icono */
+/* Icon buttons */
 .icon-btn {
 background: var(--ghost-bg);
 border: 1px solid var(--border);
@@ -165,7 +165,7 @@ cursor: not-allowed;
 }
 
 /* ──────────────────────────────────────────────
-Layout Principal
+Main layout
 ────────────────────────────────────────────── */
 .layout {
 display: grid;
@@ -191,7 +191,7 @@ gap: 1.25rem;
 }
 
 /* ──────────────────────────────────────────────
-Tarjetas y Componentes Comunes
+Cards and shared components
 ────────────────────────────────────────────── */
 .card {
 background-color: var(--bg-card);
@@ -256,7 +256,7 @@ display: none;
 }
 
 /* ──────────────────────────────────────────────
-Formularios y Controles
+Forms and controls
 ────────────────────────────────────────────── */
 .field {
 display: flex;
@@ -325,7 +325,7 @@ display: flex;
 gap: 0.5rem;
 }
 
-/* Botones generales */
+/* General buttons */
 .btn {
 display: inline-flex;
 align-items: center;
@@ -372,7 +372,7 @@ padding: 0.9rem;
 font-size: 1rem;
 }
 
-/* Sliders y Chips */
+/* Sliders and chips */
 input[type="range"] {
 width: 100%;
 accent-color: var(--accent);
@@ -408,7 +408,7 @@ border-color: var(--accent);
 color: var(--accent-text);
 }
 
-/* Segmented controls (Botones de opción tipo radio) */
+/* Segmented controls (radio-style option buttons) */
 .seg {
 display: grid;
 grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
@@ -443,7 +443,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 font-weight: 600;
 }
 
-/* Necesidades (Grilla de checkboxes) */
+/* Needs (checkbox grid) */
 .needs {
 display: grid;
 grid-template-columns: repeat(2, 1fr);
@@ -506,7 +506,7 @@ margin-top: -0.5rem;
 }
 
 /* ──────────────────────────────────────────────
-Panel de Resultados y Perfil
+Results panel and profile
 ────────────────────────────────────────────── */
 .profile {
 display: flex;
@@ -535,7 +535,7 @@ display: flex;
 gap: 0.4rem;
 }
 
-/* Estados del contenedor de resultados */
+/* Results container states */
 .status {
 padding: 2rem 1rem;
 text-align: center;
@@ -558,7 +558,7 @@ font-size: 0.9rem;
 max-width: 320px;
 }
 
-/* Spinner y barra de progreso */
+/* Spinner and progress bar */
 .spinner {
 width: 36px;
 height: 36px;
@@ -595,7 +595,7 @@ animation: indeterminate 1.5s infinite ease-in-out;
 100% { transform: translateX(300%); }
 }
 
-/* Salida del LLM (Markdown y Texto Plano) */
+/* LLM output (Markdown and plain text) */
 .markdown {
 font-size: 0.95rem;
 line-height: 1.6;
@@ -649,7 +649,7 @@ border: 1px solid var(--border);
 color: var(--text-main);
 }
 
-/* Historial */
+/* History */
 .history {
 list-style: none;
 display: flex;
@@ -677,7 +677,7 @@ background: var(--bg-hover);
 }
 
 /* ──────────────────────────────────────────────
-Footer y Toast Notificaciones
+Footer and toast notifications
 ────────────────────────────────────────────── */
 .footer {
 display: flex;

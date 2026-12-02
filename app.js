@@ -3,7 +3,7 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // --- Elementos DOM ---
+  // --- DOM elements ---
   const htmlEl = document.documentElement;
   const themeBtn = document.getElementById("themeBtn");
   const connBadge = document.getElementById("connBadge");
@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const needsContainer = document.querySelectorAll("#needs input");
   const notesInput = document.getElementById("notes");
 
-  // Acciones y resultados
+  // Actions and results
   const analyzeBtn = document.getElementById("analyzeBtn");
   const profileBadge = document.querySelector("#profile .profile__badge");
   const profileText = document.querySelector("#profile .profile__text");
@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let lastRawResponse = "";
   let sessionHistory = [];
 
-  // --- 1. Tema Claro / Oscuro ---
+  // --- 1. Light / Dark theme ---
   const savedTheme = localStorage.getItem("distroguru_theme") || "dark";
   htmlEl.setAttribute("data-theme", savedTheme);
 
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("distroguru_theme", next);
   });
 
-  // --- 2. Sincronización de Controles de Hardware ---
+  // --- 2. Hardware control sync ---
   function updateRam(val) {
     ramInput.value = val;
     ramOut.textContent = val + " GB";
@@ -117,48 +117,48 @@ document.addEventListener("DOMContentLoaded", () => {
     box.addEventListener("change", updateProfile);
   });
 
-  // --- 3. Generación del Perfil en Tiempo Real ---
+  // --- 3. Real-time profile generation ---
   function updateProfile() {
     const ram = ramInput.value;
     const disk = diskSizeSelect.value;
-    const cpu = cpuInput.value.trim() || "Procesador genérico";
+    const cpu = cpuInput.value.trim() || "Generic processor";
     const exp = experienceSelect.options[experienceSelect.selectedIndex].text;
     
-    let tier = "Equilibrado";
+    let tier = "Balanced";
     let tierClass = "is-mid";
     if (ram <= 4 || currentStorage === "hdd" || currentStorage === "emmc") {
-      tier = "Recursos Bajos / Ligero";
+      tier = "Low-end / Lightweight";
       tierClass = "is-low";
     } else if (ram >= 16 && (currentStorage === "nvme" || currentStorage === "ssd")) {
-      tier = "Alto Rendimiento";
+      tier = "High Performance";
       tierClass = "is-high";
     }
 
     profileBadge.textContent = tier;
     profileBadge.className = "profile__badge " + tierClass;
     
-    profileText.innerHTML = `PC con <strong>${ram} GB RAM</strong>, disco <strong>${disk} GB (${currentStorage.toUpperCase()})</strong>, CPU: <em>${cpu}</em>. Experiencia: <strong>${exp}</strong>.`;
+    profileText.innerHTML = `PC with <strong>${ram} GB RAM</strong>, <strong>${disk} GB (${currentStorage.toUpperCase()})</strong> disk, CPU: <em>${cpu}</em>. Experience: <strong>${exp}</strong>.`;
   }
   updateProfile();
 
-  // --- 4. Conexión con Ollama ---
+  // --- 4. Ollama connection ---
   async function checkOllamaConnection() {
     const baseUrl = ollamaUrlInput.value.trim().replace(/\/$/, "");
     footerUrl.textContent = baseUrl;
     connBadge.setAttribute("data-state", "checking");
-    connText.textContent = "Conectando…";
-    modelHint.textContent = "comprobando...";
+    connText.textContent = "Connecting…";
+    modelHint.textContent = "checking...";
 
     try {
       const res = await fetch(`${baseUrl}/api/tags`, { signal: AbortSignal.timeout(4000) });
-      if (!res.ok) throw new Error("Error HTTP " + res.status);
+      if (!res.ok) throw new Error("HTTP error " + res.status);
       const data = await res.json();
       
       modelSelect.innerHTML = "";
       if (!data.models || data.models.length === 0) {
-        modelSelect.innerHTML = "<option>No hay modelos instalados en Ollama</option>";
+        modelSelect.innerHTML = "<option>No models installed in Ollama</option>";
         modelSelect.disabled = true;
-        modelHint.textContent = "sin modelos";
+        modelHint.textContent = "no models";
       } else {
         data.models.forEach(m => {
           const opt = document.createElement("option");
@@ -171,13 +171,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       connBadge.setAttribute("data-state", "connected");
-      connText.textContent = "Conectado";
+      connText.textContent = "Connected";
     } catch (err) {
       connBadge.setAttribute("data-state", "error");
-      connText.textContent = "Sin conexión";
-      modelSelect.innerHTML = "<option>Imposible conectar con Ollama</option>";
+      connText.textContent = "Disconnected";
+      modelSelect.innerHTML = "<option>Cannot connect to Ollama</option>";
       modelSelect.disabled = true;
-      modelHint.textContent = "desconectado";
+      modelHint.textContent = "disconnected";
     }
   }
 
@@ -187,10 +187,10 @@ document.addEventListener("DOMContentLoaded", () => {
     modelHint.textContent = modelSelect.value;
   });
 
-  // Iniciar comprobación al cargar
+  // Start check on load
   checkOllamaConnection();
 
-  // --- 5. Análisis y Petición al LLM ---
+  // --- 5. Analysis and LLM request ---
   function showStatus(state) {
     statusIdle.hidden = state !== "idle";
     statusLoading.hidden = state !== "loading";
@@ -203,35 +203,35 @@ document.addEventListener("DOMContentLoaded", () => {
     const model = modelSelect.value;
 
     if (!model || modelSelect.disabled) {
-      showToast("Selecciona un modelo de Ollama válido primero.");
+      showToast("Select a valid Ollama model first.");
       return;
     }
 
     const specs = {
       ram: ramInput.value + " GB",
       storage: `${diskSizeSelect.value} GB (${currentStorage.toUpperCase()})`,
-      cpu: cpuInput.value.trim() / 1 || cpuInput.value.trim() || "No especificado",
+      cpu: cpuInput.value.trim() / 1 || cpuInput.value.trim() || "Not specified",
       gpu: (gpuInput.value.trim() ? gpuInput.value.trim() + " " : "") + `(${currentGpu})`,
       experience: experienceSelect.options[experienceSelect.selectedIndex].text,
-      dualboot: dualbootCheck.checked ? "Sí" : "No",
+      dualboot: dualbootCheck.checked ? "Yes" : "No",
       needs: Array.from(needsContainer).filter(b => b.checked).map(b => b.parentNode.textContent.trim()).join(", "),
-      notes: notesInput.value.trim() || "Ninguna"
+      notes: notesInput.value.trim() || "None"
     };
 
-    const systemPrompt = `Eres DistroGuru, un experto amigable y preciso en distribuciones GNU/Linux. Recomienda las 2 o 3 mejores distribuciones Linux para el hardware y necesidades del usuario. Explica claramente por qué encajan, qué entorno de escritorio recomendarías y da consejos breves de instalación. Responde en español con formato Markdown limpio y bien estructurado.`;
+    const systemPrompt = `You are DistroGuru, a friendly and precise expert in GNU/Linux distributions. Recommend the 2 or 3 best Linux distributions for the user's hardware and needs. Clearly explain why they fit, which desktop environment you'd recommend, and give brief installation tips. Respond in English with clean, well-structured Markdown.`;
 
-    const userPrompt = `Analiza mi equipo y dame tus recomendaciones:
+    const userPrompt = `Analyze my machine and give me your recommendations:
 - RAM: ${specs.ram}
-- Almacenamiento: ${specs.storage}
-- Procesador (CPU): ${specs.cpu}
-- Gráfica (GPU): ${specs.gpu}
-- Experiencia con Linux: ${specs.experience}
-- Dual-boot con Windows: ${specs.dualboot}
-- Uso principal: ${specs.needs}
-- Notas: ${specs.notes}`;
+- Storage: ${specs.storage}
+- Processor (CPU): ${specs.cpu}
+- Graphics (GPU): ${specs.gpu}
+- Linux experience: ${specs.experience}
+- Dual-boot with Windows: ${specs.dualboot}
+- Main use: ${specs.needs}
+- Notes: ${specs.notes}`;
 
     showStatus("loading");
-    loadingText.textContent = `Generando recomendación con ${model}…`;
+    loadingText.textContent = `Generating recommendation with ${model}…`;
     stopBtn.disabled = false;
     copyBtn.disabled = true;
     rawBtn.disabled = true;
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
         signal: abortController.signal
       });
 
-      if (!response.ok) throw new Error("Error en la respuesta de Ollama: " + response.status);
+      if (!response.ok) throw new Error("Ollama response error: " + response.status);
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -265,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (done) break;
         const chunk = decoder.decode(value, { stream: true });
         
-        // Ollama manda líneas JSON separadas por saltos de línea
+        // Ollama sends newline-separated JSON lines
         const lines = chunk.split("\n");
         for (const line of lines) {
           if (!line.trim()) continue;
@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
               outputEl.innerHTML = formatMarkdown(fullText);
             }
           } catch (e) {
-            // Ignorar líneas rotas de stream parcial
+            // Ignore broken partial-stream lines
           }
         }
       }
@@ -289,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     } catch (err) {
       if (err.name === "AbortError") {
-        showToast("Generación detenida.");
+        showToast("Generation stopped.");
         if (fullText) {
           showStatus("success");
           lastRawResponse = fullText;
@@ -300,7 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       } else {
         showStatus("error");
-        errorText.textContent = "Error al comunicarse con Ollama: " + err.message;
+        errorText.textContent = "Error communicating with Ollama: " + err.message;
       }
       stopBtn.disabled = true;
     }
@@ -312,9 +312,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (abortController) abortController.abort();
   });
 
-  // --- Utilidades de Formato y Acciones ---
+  // --- Formatting and action utilities ---
   function formatMarkdown(text) {
-    // Conversión segura y ligera a HTML legible
+    // Safe, lightweight conversion to readable HTML
     return text
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -330,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   copyBtn.addEventListener("click", () => {
     navigator.clipboard.writeText(lastRawResponse).then(() => {
-      showToast("¡Copiado al portapapeles!");
+      showToast("Copied to clipboard!");
     });
   });
 

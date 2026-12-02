@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DistroGuru · Asistente de distribuciones Linux</title>
-<meta name="description" content="Analiza las especificaciones de tu PC y, con un LLM local de Ollama, te recomienda las distribuciones Linux más adecuadas.">
+<title>DistroGuru · Linux Distribution Assistant</title>
+<meta name="description" content="Analyze your PC specs and, with a local Ollama LLM, get the Linux distributions that fit you best.">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>">
 </head>
@@ -15,60 +15,60 @@
     <span class="brand__logo">🐧</span>
     <div>
       <h1>DistroGuru</h1>
-      <p>Recomendador de distribuciones Linux con IA local</p>
+      <p>Linux distribution recommender powered by local AI</p>
     </div>
   </div>
 
   <div class="topbar__actions">
     <div class="conn" id="connBadge" data-state="checking">
       <span class="conn__dot"></span>
-      <span id="connText">Conectando…</span>
+      <span id="connText">Connecting…</span>
     </div>
-    <button class="icon-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
-    <button class="icon-btn" id="settingsBtn" title="Configurar Ollama" aria-label="Configurar Ollama">⚙</button>
+    <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    <button class="icon-btn" id="settingsBtn" title="Configure Ollama" aria-label="Configure Ollama">⚙</button>
   </div>
 </header>
 
 <main class="layout">
 
-  <!-- ══════════════ COLUMNA IZQUIERDA: FORMULARIO ══════════════ -->
+  <!-- ══════════════ LEFT COLUMN: FORM ══════════════ -->
   <section class="panel form-panel">
 
-    <!-- Conexión / modelo -->
+    <!-- Connection / model -->
     <details class="card" id="ollamaCard" open>
       <summary>
-        <span class="card__title">🤖 Modelo de lenguaje (Ollama)</span>
-        <span class="card__hint" id="modelHint">sin conectar</span>
+        <span class="card__title">🤖 Language model (Ollama)</span>
+        <span class="card__hint" id="modelHint">not connected</span>
       </summary>
       <div class="card__body">
         <label class="field">
-          <span class="field__label">URL del servidor Ollama</span>
+          <span class="field__label">Ollama server URL</span>
           <div class="row">
             <input type="url" id="ollamaUrl" value="http://localhost:11434" spellcheck="false" placeholder="http://localhost:11434">
-            <button class="btn btn--ghost" id="connectBtn" type="button">Conectar</button>
+            <button class="btn btn--ghost" id="connectBtn" type="button">Connect</button>
           </div>
         </label>
 
         <label class="field">
-          <span class="field__label">Modelo disponible</span>
+          <span class="field__label">Available model</span>
           <div class="row">
             <select id="modelSelect" disabled>
-              <option>Cargando modelos…</option>
+              <option>Loading models…</option>
             </select>
-            <button class="icon-btn" id="reloadModelsBtn" title="Actualizar lista de modelos" type="button">⟳</button>
+            <button class="icon-btn" id="reloadModelsBtn" title="Refresh model list" type="button">⟳</button>
           </div>
-          <small class="field__help" id="modelMeta">Los modelos se leen desde <code>/api/tags</code> de tu Ollama local.</small>
+          <small class="field__help" id="modelMeta">Models are read from <code>/api/tags</code> on your local Ollama.</small>
         </label>
       </div>
     </details>
 
     <!-- Hardware -->
     <div class="card">
-      <div class="card__title">🖥️ Hardware del equipo</div>
+      <div class="card__title">🖥️ PC hardware</div>
       <div class="card__body">
 
         <label class="field">
-          <span class="field__label">Memoria RAM <output id="ramOut">8 GB</output></span>
+          <span class="field__label">Memory (RAM) <output id="ramOut">8 GB</output></span>
           <input type="range" id="ram" min="1" max="64" step="1" value="8" list="ramTicks">
           <datalist id="ramTicks">
             <option value="1"></option><option value="2"></option><option value="4"></option>
@@ -84,17 +84,17 @@
         </label>
 
         <div class="field">
-          <span class="field__label">Tipo de almacenamiento</span>
-          <div class="seg" id="storageSeg" role="radiogroup" aria-label="Tipo de almacenamiento">
-            <button type="button" class="seg__btn" data-storage="hdd">💽 HDD mecánico</button>
-            <button type="button" class="seg__btn is-active" data-storage="ssd">💾 SSD SATA</button>
-            <button type="button" class="seg__btn" data-storage="nvme">⚡ SSD NVMe</button>
+          <span class="field__label">Storage type</span>
+          <div class="seg" id="storageSeg" role="radiogroup" aria-label="Storage type">
+            <button type="button" class="seg__btn" data-storage="hdd">💽 Mechanical HDD</button>
+            <button type="button" class="seg__btn is-active" data-storage="ssd">💾 SATA SSD</button>
+            <button type="button" class="seg__btn" data-storage="nvme">⚡ NVMe SSD</button>
             <button type="button" class="seg__btn" data-storage="emmc">🗄️ eMMC</button>
           </div>
         </div>
 
         <label class="field">
-          <span class="field__label">Capacidad del disco <output id="diskOut">500 GB</output></span>
+          <span class="field__label">Disk capacity <output id="diskOut">500 GB</output></span>
           <select id="diskSize">
             <option value="64">64 GB</option>
             <option value="120">120 GB</option>
@@ -109,118 +109,118 @@
         </label>
 
         <label class="field">
-          <span class="field__label">Modelo de procesador</span>
-          <input type="text" id="cpu" list="cpuList" placeholder="Ej.: Intel Core i5-8250U, AMD Ryzen 5 3500U, Celeron N4020…" spellcheck="false">
+          <span class="field__label">Processor model</span>
+          <input type="text" id="cpu" list="cpuList" placeholder="e.g. Intel Core i5-8250U, AMD Ryzen 5 3500U, Celeron N4020…" spellcheck="false">
           <datalist id="cpuList">
-            <option value="Intel Core i3 (2ª-4ª gen / bajos recursos)"></option>
+            <option value="Intel Core i3 (2nd-4th gen / low-end)"></option>
             <option value="Intel Core i5-8250U"></option>
-            <option value="Intel Core i7 (8ª gen o superior)"></option>
+            <option value="Intel Core i7 (8th gen or newer)"></option>
             <option value="Intel Celeron / Atom"></option>
             <option value="Intel Pentium Silver"></option>
             <option value="Intel Core 2 Duo"></option>
             <option value="AMD Ryzen 3 3200U"></option>
             <option value="AMD Ryzen 5 3500U"></option>
-            <option value="AMD Ryzen 7 o superior"></option>
-            <option value="AMD Athlon / FX antiguo"></option>
+            <option value="AMD Ryzen 7 or higher"></option>
+            <option value="Older AMD Athlon / FX"></option>
             <option value="AMD Sempron"></option>
-            <option value="Procesador ARM (Raspberry Pi / Apple Silicon)"></option>
+            <option value="ARM processor (Raspberry Pi / Apple Silicon)"></option>
           </datalist>
         </label>
 
         <div class="field">
-          <span class="field__label">Tarjeta gráfica</span>
-          <div class="seg" id="gpuSeg" role="radiogroup" aria-label="Tipo de gráfica">
-            <button type="button" class="seg__btn" data-gpu="none">Sin datos</button>
-            <button type="button" class="seg__btn is-active" data-gpu="igpu">🖥️ Integrada</button>
-            <button type="button" class="seg__btn" data-gpu="dedicated">🎮 Dedicada</button>
+          <span class="field__label">Graphics card</span>
+          <div class="seg" id="gpuSeg" role="radiogroup" aria-label="Graphics type">
+            <button type="button" class="seg__btn" data-gpu="none">Unknown</button>
+            <button type="button" class="seg__btn is-active" data-gpu="igpu">🖥️ Integrated</button>
+            <button type="button" class="seg__btn" data-gpu="dedicated">🎮 Dedicated</button>
           </div>
-          <input type="text" id="gpu" placeholder="Modelo (opcional): GTX 1650, RX 580, Intel UHD 620…" spellcheck="false" style="margin-top:.55rem">
+          <input type="text" id="gpu" placeholder="Model (optional): GTX 1650, RX 580, Intel UHD 620…" spellcheck="false" style="margin-top:.55rem">
         </div>
 
         <label class="field">
-          <span class="field__label">Experiencia con Linux</span>
+          <span class="field__label">Linux experience</span>
           <select id="experience">
-            <option value="novato">Nunca he usado Linux</option>
-            <option value="intermedio" selected>Algo de experiencia</option>
-            <option value="avanzado">Avanzado / usuario técnico</option>
+            <option value="novato">I've never used Linux</option>
+            <option value="intermedio" selected>Some experience</option>
+            <option value="avanzado">Advanced / technical user</option>
           </select>
         </label>
 
         <label class="field field--check">
           <input type="checkbox" id="dualboot">
-          <span>Quiero hacer dual-boot con Windows</span>
+          <span>I want to dual-boot with Windows</span>
         </label>
       </div>
     </div>
 
-    <!-- Necesidades -->
+    <!-- Needs -->
     <div class="card">
-      <div class="card__title">🎯 ¿Para qué usarás el equipo?</div>
+      <div class="card__title">🎯 What will you use the PC for?</div>
       <div class="card__body">
         <div class="needs" id="needs">
           <label class="need">
             <input type="checkbox" value="videos" checked>
-            <span class="need__face"><span class="need__emoji">🎬</span>Ver videos</span>
+            <span class="need__face"><span class="need__emoji">🎬</span>Watch videos</span>
           </label>
           <label class="need">
             <input type="checkbox" value="gaming">
-            <span class="need__face"><span class="need__emoji">🎮</span>Jugar</span>
+            <span class="need__face"><span class="need__emoji">🎮</span>Gaming</span>
           </label>
           <label class="need">
             <input type="checkbox" value="dev" checked>
-            <span class="need__face"><span class="need__emoji">💻</span>Desarrollar software</span>
+            <span class="need__face"><span class="need__emoji">💻</span>Software development</span>
           </label>
           <label class="need">
             <input type="checkbox" value="image">
-            <span class="need__face"><span class="need__emoji">🎨</span>Edición de imágenes</span>
+            <span class="need__face"><span class="need__emoji">🎨</span>Image editing</span>
           </label>
           <label class="need">
             <input type="checkbox" value="video">
-            <span class="need__face"><span class="need__emoji">🎞️</span>Edición de video</span>
+            <span class="need__face"><span class="need__emoji">🎞️</span>Video editing</span>
           </label>
           <label class="need">
             <input type="checkbox" value="office">
-            <span class="need__face"><span class="need__emoji">📄</span>Oficina / navegación</span>
+            <span class="need__face"><span class="need__emoji">📄</span>Office / browsing</span>
           </label>
           <label class="need">
             <input type="checkbox" value="server" checked>
-            <span class="need__face"><span class="need__emoji">💻</span>Servidor</span>
+            <span class="need__face"><span class="need__emoji">💻</span>Server</span>
           </label>
         </div>
 
         <label class="field" style="margin-top:1rem">
-          <span class="field__label">Notas adicionales (opcional)</span>
-          <textarea id="notes" rows="2" placeholder="Ej.: es un portátil de 2013, quiero algo parecido a Windows, sin mucha configuración…"></textarea>
+          <span class="field__label">Additional notes (optional)</span>
+          <textarea id="notes" rows="2" placeholder="e.g. it's a 2013 laptop, I want something similar to Windows, without much setup…"></textarea>
         </label>
       </div>
     </div>
 
     <button class="btn btn--primary btn--big" id="analyzeBtn" type="button">
-      <span class="btn__icon">🐧</span> Recomendar distribuciones
+      <span class="btn__icon">🐧</span> Recommend distributions
     </button>
-    <p class="fineprint">El análisis se envía <strong>solo</strong> a tu Ollama local. Nada sale de tu equipo.</p>
+    <p class="fineprint">Your analysis is sent <strong>only</strong> to your local Ollama. Nothing leaves your machine.</p>
   </section>
 
-  <!-- ══════════════ COLUMNA DERECHA: RESULTADOS ══════════════ -->
+  <!-- ══════════════ RIGHT COLUMN: RESULTS ══════════════ -->
   <section class="panel results-panel">
 
     <div class="card card--flush" id="profileCard">
-      <div class="card__title">📊 Perfil detectado</div>
+      <div class="card__title">📊 Detected profile</div>
       <div class="card__body">
         <div class="profile" id="profile">
-          <span class="profile__badge" data-tier="auto">analizando…</span>
-          <span class="profile__text">Completa el formulario para ver el perfil de tu equipo.</span>
+          <span class="profile__badge" data-tier="auto">analyzing…</span>
+          <span class="profile__text">Fill in the form to see your PC's profile.</span>
         </div>
       </div>
     </div>
 
     <div class="card card--flush" id="resultCard">
       <div class="card__head">
-        <div class="card__title">🐧 Recomendación</div>
+        <div class="card__title">🐧 Recommendation</div>
         <div class="result-actions">
-          <button class="icon-btn" id="copyBtn" title="Copiar respuesta" type="button" disabled>⧉</button>
-          <button class="icon-btn" id="rawBtn" title="Ver texto original" type="button" disabled>&lt;/&gt;</button>
-          <button class="icon-btn" id="stopBtn" title="Detener generación" type="button" disabled>■</button>
+          <button class="icon-btn" id="copyBtn" title="Copy response" type="button" disabled>⧉</button>
+          <button class="icon-btn" id="rawBtn" title="View raw text" type="button" disabled>&lt;/&gt;</button>
+          <button class="icon-btn" id="stopBtn" title="Stop generation" type="button" disabled>■</button>
         </div>
       </div>
 
@@ -228,19 +228,19 @@
         <div class="status" id="status">
           <div class="status__idle" id="statusIdle">
             <span class="status__emoji">🔍</span>
-            <p>Aún no hay resultados. Rellena las especificaciones de tu PC y pulsa <strong>Recomendar distribuciones</strong>.</p>
+            <p>No results yet. Fill in your PC specs and click <strong>Recommend distributions</strong>.</p>
           </div>
 
           <div class="status__loading" id="statusLoading" hidden>
             <div class="spinner"></div>
-            <p id="loadingText">Enviando especificaciones al modelo…</p>
+            <p id="loadingText">Sending specs to the model…</p>
             <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
           </div>
 
           <div class="status__error" id="statusError" hidden>
             <span class="status__emoji">⚠️</span>
             <p id="errorText"></p>
-            <button class="btn btn--ghost" id="retryBtn" type="button">Reintentar</button>
+            <button class="btn btn--ghost" id="retryBtn" type="button">Retry</button>
           </div>
         </div>
 
@@ -250,7 +250,7 @@
     </div>
 
     <details class="card" id="historyCard">
-      <summary><span class="card__title">🕘 Historial de esta sesión</span></summary>
+      <summary><span class="card__title">🕘 Session history</span></summary>
       <div class="card__body"><ul class="history" id="history"></ul></div>
     </details>
 
@@ -258,7 +258,7 @@
 </main>
 
 <footer class="footer">
-  <span>DistroGuru · HTML + CSS + JavaScript puro</span>
+  <span>DistroGuru · Pure HTML + CSS + JavaScript</span>
   <span>Backend: <code id="footerUrl">http://localhost:11434</code></span>
 </footer>
 
