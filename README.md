@@ -1,102 +1,103 @@
 # 🐧 DistroGuru
 
-**Recomendador de distribuciones Linux con IA local.**
+**Linux distribution recommender powered by local AI.**
 
-DistroGuru analiza las especificaciones de tu PC y tus necesidades, y usa un
-modelo de lenguaje ejecutado localmente con [Ollama](https://ollama.com) para
-recomendarte las **2 o 3 distribuciones GNU/Linux** que mejor encajan contigo,
-explicando el porqué, el entorno de escritorio sugerido y consejos de instalación.
+DistroGuru analyzes your PC's specifications and your needs, then uses a
+language model running locally with [Ollama](https://ollama.com) to recommend
+the **2–3 GNU/Linux distributions** that fit you best, explaining why, the
+suggested desktop environment, and brief installation tips.
 
-> 🔒 Todo ocurre en tu equipo: no se envía ningún dato a la nube. La IA corre en local.
-
----
-
-## ✨ Características
-
-- 🖥️ **Formulario de hardware**: RAM, capacidad y tipo de disco (SSD/HDD), CPU, GPU.
-- 🎯 **Perfil de uso**: experiencia con Linux, dual-boot con Windows, necesidades
-  (gaming, desarrollo, edición, oficina, servidor, multimedia…).
-- 🤖 **Recomendaciones con IA local** vía la API de Ollama.
-- 🎨 **Interfaz cuidada** con tema claro/oscuro, responsive y sin dependencias.
-- 📋 **Historial de la sesión** y opción de copiar la respuesta.
-- ⚙️ **Configuración** de la URL de Ollama y selección del modelo instalado.
+> 🔒 Everything happens on your machine: no data is sent to the cloud. The AI runs locally.
 
 ---
 
-## 🧩 Requisitos
+## ✨ Features
 
-- [Ollama](https://ollama.com/download) instalado y en ejecución.
-- Un modelo descargado, por ejemplo:
+- 🖥️ **Hardware form**: RAM, disk capacity and type (SSD/HDD), CPU, GPU.
+- 🎯 **Usage profile**: Linux experience, dual-boot with Windows, needs
+  (gaming, development, editing, office, server, multimedia…).
+- 🤖 **Local AI recommendations** via the Ollama API.
+- 🎨 **Polished UI** with light/dark theme, responsive and dependency-free.
+- 📋 **Session history** and the option to copy the response.
+- ⚙️ **Settings** for the Ollama URL and model selection.
+
+---
+
+## 🧩 Requirements
+
+- [Ollama](https://ollama.com/download) installed and running.
+- A downloaded model, for example:
   ```bash
   ollama pull llama3.2
   ```
-- Python 3 (para el servidor estático de desarrollo).
+- Python 3 (for the development static server).
 
 ---
 
-## 🚀 Puesta en marcha
+## 🚀 Getting started
 
-1. **Clona el repositorio:**
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/jaimeed-jpg/distro-guru.git
    cd distro-guru
    ```
 
-2. **Arranca Ollama** (si no está ya corriendo):
+2. **Start Ollama** (if it isn't already running):
    ```bash
    ollama serve
    ```
 
-3. **Levanta el servidor local:**
+3. **Start the local server:**
    ```bash
    python3 serve.py          # http://localhost:8080
-   python3 serve.py 9000     # o en otro puerto
+   python3 serve.py 9000     # or another port
    ```
 
-4. Abre **http://localhost:8080** en el navegador, pulsa ⚙ para comprobar la
-   conexión con Ollama y elige un modelo. ¡Listo!
+4. Open **http://localhost:8080** in your browser, click ⚙ to check the
+   connection to Ollama and pick a model. You're all set!
 
-> 💡 Si Ollama no responde por CORS, arranca con el origen permitido:
+> 💡 If Ollama doesn't respond due to CORS, start it with the allowed origin:
 > ```bash
 > OLLAMA_ORIGINS="http://localhost:8080" ollama serve
 > ```
 
 ---
 
-## 🗂️ Estructura del proyecto
+## 🗂️ Project structure
 
 ```
 .
-├── index.html   # Interfaz (formulario, ajustes, panel de resultados)
-├── styles.css   # Estilos y temas (claro/oscuro)
-├── app.js       # Lógica: conexión con Ollama y generación del prompt
-├── serve.py     # Servidor estático mínimo (Python, sin dependencias)
+├── index.html   # UI (form, settings, results panel)
+├── styles.css   # Styles and themes (light/dark)
+├── app.js       # Logic: Ollama connection and prompt generation
+├── serve.py     # Minimal static server (Python, no dependencies)
+├── LICENSE
 └── README.md
 ```
 
 ---
 
-## 🔧 Cómo funciona
+## 🔧 How it works
 
-1. `app.js` consulta `GET /api/tags` de Ollama para listar los modelos disponibles.
-2. Al pulsar **Recomendar**, construye un *prompt* con los datos del formulario.
-3. Lo envía a `POST /api/chat` y muestra la respuesta en streaming formateada en Markdown.
+1. `app.js` calls Ollama's `GET /api/tags` to list the available models.
+2. When you click **Recommend**, it builds a *prompt* from the form data.
+3. It sends it to `POST /api/chat` and renders the streamed response as Markdown.
 
-La URL de Ollama es configurable (por defecto `http://localhost:11434`).
-
----
-
-## 🛠️ Tecnologías
-
-- HTML, CSS y JavaScript *vanilla* (sin frameworks ni build).
-- Servidor estático en Python (`http.server`).
-- [Ollama](https://ollama.com) como backend de IA local.
+The Ollama URL is configurable (defaults to `http://localhost:11434`).
 
 ---
 
-## 📄 Licencia
+## 🛠️ Tech stack
 
-Este proyecto está bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE)
-para más detalles.
+- HTML, CSS and vanilla JavaScript (no frameworks, no build step).
+- Static server in Python (`http.server`).
+- [Ollama](https://ollama.com) as the local AI backend.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT** license. See the [LICENSE](LICENSE)
+file for details.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
